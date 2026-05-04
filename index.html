@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>TalentScope — AI 역량검사</title>
+  <meta name="description" content="AI가 정밀 분석하는 직무 역량검사. 30분 응시로 분석적 사고·의사결정·협업 역량을 종합 진단합니다." />
+
+  <meta property="og:title" content="TalentScope — AI 역량검사" />
+  <meta property="og:description" content="AI가 정밀 분석하는 직무 역량검사. 30분으로 잠재 역량을 종합 진단합니다." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50:  '#f1f5f9',
+              100: '#e2e8f0',
+              200: '#cbd5e1',
+              500: '#334155',
+              600: '#1f2a3d',
+              700: '#1e293b',
+              800: '#152033',
+              900: '#0f172a'
+            },
+            accent: '#2563eb'
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.04)',
+            lift: '0 10px 30px rgba(15,23,42,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans bg-white text-navy-900 antialiased">
+
+  <!-- Nav -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-semibold tracking-tight text-navy-900">
+        <span class="inline-block w-7 h-7 rounded-md bg-navy-900 text-white grid place-items-center text-xs font-bold">T</span>
+        <span class="text-base">TalentScope</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-navy-500">
+        <a href="#about" class="hover:text-navy-900 transition">소개</a>
+        <a href="#competencies" class="hover:text-navy-900 transition">측정 역량</a>
+        <a href="#process" class="hover:text-navy-900 transition">진행 과정</a>
+        <a href="#proof" class="hover:text-navy-900 transition">후기</a>
+      </nav>
+      <a href="#apply" class="px-4 py-2 rounded-lg bg-navy-900 text-white text-sm font-medium hover:bg-navy-700 transition shadow-soft">
+        응시 신청
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="relative pt-28 lg:pt-36 pb-20 lg:pb-28 overflow-hidden">
+    <div class="hero-bg absolute inset-0 -z-10"></div>
+    <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 reveal">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-navy-100 text-xs font-medium text-navy-500 shadow-soft">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          2026 상반기 응시 모집중
+        </span>
+        <h1 class="mt-5 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.15] text-navy-900">
+          당신의 잠재 역량,<br />
+          <span class="text-accent">AI</span>가 정밀 진단합니다.
+        </h1>
+        <p class="mt-6 text-lg text-navy-500 leading-relaxed max-w-xl">
+          30분의 온라인 검사로 분석적 사고·의사결정·학습 민첩성·협업 역량을 종합 평가합니다.
+          국내 200여 기업이 채용·배치에 활용하는 데이터 기반 진단 리포트를 받아보세요.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#apply" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-navy-900 text-white font-semibold hover:bg-navy-700 transition shadow-lift">
+            지금 응시 신청
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#process" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white border border-navy-200 text-navy-700 font-semibold hover:border-navy-500 transition">
+            진행 과정 보기
+          </a>
+        </div>
+        <dl class="mt-10 grid grid-cols-3 gap-6 max-w-lg text-sm">
+          <div>
+            <dt class="text-navy-500">평균 소요</dt>
+            <dd class="mt-1 text-2xl font-bold text-navy-900">30분</dd>
+          </div>
+          <div>
+            <dt class="text-navy-500">총 문항</dt>
+            <dd class="mt-1 text-2xl font-bold text-navy-900">42<span class="text-base text-navy-500">개</span></dd>
+          </div>
+          <div>
+            <dt class="text-navy-500">결과 리포트</dt>
+            <dd class="mt-1 text-2xl font-bold text-navy-900">즉시</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-5 reveal">
+        <div class="relative aspect-square max-w-md mx-auto">
+          <div class="absolute inset-0 hero-blob"></div>
+          <div class="relative bg-white/80 backdrop-blur rounded-2xl border border-navy-100 shadow-lift p-6 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-navy-500">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 진단 리포트 미리보기
+              </div>
+              <h3 class="mt-3 text-lg font-semibold text-navy-900">홍길동 님의 역량 프로필</h3>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs text-navy-500"><span>분석적 사고</span><span class="font-medium text-navy-900">87</span></div>
+                <div class="mt-1 h-2 rounded-full bg-navy-100 overflow-hidden"><div class="h-full bg-accent rounded-full" style="width:87%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-navy-500"><span>의사결정</span><span class="font-medium text-navy-900">74</span></div>
+                <div class="mt-1 h-2 rounded-full bg-navy-100 overflow-hidden"><div class="h-full bg-accent rounded-full" style="width:74%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-navy-500"><span>학습 민첩성</span><span class="font-medium text-navy-900">92</span></div>
+                <div class="mt-1 h-2 rounded-full bg-navy-100 overflow-hidden"><div class="h-full bg-accent rounded-full" style="width:92%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-navy-500"><span>협업·소통</span><span class="font-medium text-navy-900">81</span></div>
+                <div class="mt-1 h-2 rounded-full bg-navy-100 overflow-hidden"><div class="h-full bg-accent rounded-full" style="width:81%"></div></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-navy-100 text-xs text-navy-500">
+              <span class="font-medium text-navy-900">상위 6%</span> · 전략기획 직무 적합도 매우 높음
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Competencies -->
+  <section id="about" class="py-20 lg:py-28 bg-navy-50/60 border-y border-navy-100">
+    <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5 reveal">
+        <div class="text-sm font-semibold text-accent tracking-wider uppercase">About the Test</div>
+        <h2 id="competencies" class="mt-3 text-3xl lg:text-4xl font-bold tracking-tight text-navy-900">
+          행동 데이터로 측정하는<br />4가지 핵심 역량
+        </h2>
+        <p class="mt-5 text-navy-500 leading-relaxed">
+          단순 정답형 시험이 아닌, 응답 패턴·반응 시간·의사결정 경로를 종합한 행동 데이터 기반 검사입니다.
+          산업·심리학 전문가와 ML 엔지니어가 공동 설계한 모델이 직무 적합도를 정량적으로 진단합니다.
+        </p>
+        <ul class="mt-6 space-y-2 text-sm text-navy-500">
+          <li class="flex gap-2"><span class="text-accent">✓</span> 표절·대리응시 방지 모니터링 내장</li>
+          <li class="flex gap-2"><span class="text-accent">✓</span> 200여 기업 누적 데이터로 캘리브레이션</li>
+          <li class="flex gap-2"><span class="text-accent">✓</span> 산업별 직무 벤치마크 비교 제공</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+        <article class="reveal bg-white rounded-2xl border border-navy-100 p-6 shadow-soft hover:shadow-lift hover:-translate-y-0.5 transition">
+          <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent grid place-items-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-navy-900">분석적 사고</h3>
+          <p class="mt-1.5 text-sm text-navy-500 leading-relaxed">복잡한 데이터에서 패턴을 추출하고 인과관계를 추론하는 능력</p>
+        </article>
+
+        <article class="reveal bg-white rounded-2xl border border-navy-100 p-6 shadow-soft hover:shadow-lift hover:-translate-y-0.5 transition">
+          <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent grid place-items-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-navy-900">의사결정</h3>
+          <p class="mt-1.5 text-sm text-navy-500 leading-relaxed">불확실성 하에서 우선순위를 판단하고 실행 가능한 결론을 내리는 능력</p>
+        </article>
+
+        <article class="reveal bg-white rounded-2xl border border-navy-100 p-6 shadow-soft hover:shadow-lift hover:-translate-y-0.5 transition">
+          <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent grid place-items-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-navy-900">학습 민첩성</h3>
+          <p class="mt-1.5 text-sm text-navy-500 leading-relaxed">새로운 규칙과 환경에 빠르게 적응하고 행동을 교정하는 능력</p>
+        </article>
+
+        <article class="reveal bg-white rounded-2xl border border-navy-100 p-6 shadow-soft hover:shadow-lift hover:-translate-y-0.5 transition">
+          <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent grid place-items-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14 20c0-2.5 1.8-4.5 4-4.5"/></svg>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-navy-900">협업·소통</h3>
+          <p class="mt-1.5 text-sm text-navy-500 leading-relaxed">타인의 관점을 이해하고 갈등 상황에서 합의를 끌어내는 대인 역량</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="process" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-5 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <div class="text-sm font-semibold text-accent tracking-wider uppercase">How It Works</div>
+        <h2 class="mt-3 text-3xl lg:text-4xl font-bold tracking-tight text-navy-900">신청부터 결과 리포트까지, 4단계</h2>
+        <p class="mt-4 text-navy-500">평균 24시간 이내에 검사 응시 링크를 발송합니다.</p>
+      </div>
+
+      <ol class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <li class="reveal relative bg-white rounded-2xl border border-navy-100 p-6 shadow-soft">
+          <div class="text-xs font-semibold text-accent">STEP 01</div>
+          <div class="mt-2 text-2xl font-bold text-navy-900">신청</div>
+          <p class="mt-2 text-sm text-navy-500 leading-relaxed">하단 폼에서 이름과 이메일을 등록합니다. 1분 소요.</p>
+        </li>
+        <li class="reveal relative bg-white rounded-2xl border border-navy-100 p-6 shadow-soft">
+          <div class="text-xs font-semibold text-accent">STEP 02</div>
+          <div class="mt-2 text-2xl font-bold text-navy-900">응시</div>
+          <p class="mt-2 text-sm text-navy-500 leading-relaxed">발송된 링크로 30분 온라인 검사를 진행합니다. PC·모바일 모두 가능.</p>
+        </li>
+        <li class="reveal relative bg-white rounded-2xl border border-navy-100 p-6 shadow-soft">
+          <div class="text-xs font-semibold text-accent">STEP 03</div>
+          <div class="mt-2 text-2xl font-bold text-navy-900">AI 분석</div>
+          <p class="mt-2 text-sm text-navy-500 leading-relaxed">응답 데이터를 ML 모델이 분석해 4대 역량을 정량화합니다.</p>
+        </li>
+        <li class="reveal relative bg-white rounded-2xl border border-navy-100 p-6 shadow-soft">
+          <div class="text-xs font-semibold text-accent">STEP 04</div>
+          <div class="mt-2 text-2xl font-bold text-navy-900">결과 리포트</div>
+          <p class="mt-2 text-sm text-navy-500 leading-relaxed">PDF 리포트 + 직무 적합도 추천이 즉시 제공됩니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Social proof -->
+  <section id="proof" class="py-20 lg:py-28 bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-5 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <div class="text-sm font-semibold text-blue-300 tracking-wider uppercase">Trusted by</div>
+        <h2 class="mt-3 text-3xl lg:text-4xl font-bold tracking-tight">검증된 데이터, 신뢰받는 결과</h2>
+      </div>
+
+      <dl class="mt-12 grid sm:grid-cols-3 gap-6 reveal">
+        <div class="border-l-2 border-blue-400 pl-5">
+          <dt class="text-sm text-navy-100/70">누적 응시자</dt>
+          <dd class="mt-1 text-4xl font-bold tracking-tight">128,400<span class="text-blue-300">+</span></dd>
+        </div>
+        <div class="border-l-2 border-blue-400 pl-5">
+          <dt class="text-sm text-navy-100/70">도입 기업</dt>
+          <dd class="mt-1 text-4xl font-bold tracking-tight">214<span class="text-blue-300">개사</span></dd>
+        </div>
+        <div class="border-l-2 border-blue-400 pl-5">
+          <dt class="text-sm text-navy-100/70">평균 만족도</dt>
+          <dd class="mt-1 text-4xl font-bold tracking-tight">4.7<span class="text-blue-300 text-2xl">/5.0</span></dd>
+        </div>
+      </dl>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-5">
+        <figure class="reveal bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
+          <blockquote class="text-navy-100 leading-relaxed">
+            "면접에서 발견하기 어려운 학습 민첩성 지표가 실제 입사 후 퍼포먼스와 강하게 연결됐습니다."
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600"></div>
+            <div>
+              <div class="text-sm font-semibold">김민수</div>
+              <div class="text-xs text-navy-100/60">A사 채용담당 매니저</div>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="reveal bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
+          <blockquote class="text-navy-100 leading-relaxed">
+            "응시자가 받아드는 리포트의 품질이 압도적입니다. 자기 이해 도구로도 손색없어요."
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-blue-500"></div>
+            <div>
+              <div class="text-sm font-semibold">이지현</div>
+              <div class="text-xs text-navy-100/60">B스타트업 People팀 리드</div>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="reveal bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
+          <blockquote class="text-navy-100 leading-relaxed">
+            "30분 분량인데도 시뮬레이션이 몰입감 있어 끝까지 진지하게 응했습니다."
+          </blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuchsia-400 to-blue-500"></div>
+            <div>
+              <div class="text-sm font-semibold">박서윤</div>
+              <div class="text-xs text-navy-100/60">신입 응시자 (2025)</div>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Form -->
+  <section id="apply" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 reveal">
+        <div class="text-sm font-semibold text-accent tracking-wider uppercase">Apply Now</div>
+        <h2 class="mt-3 text-3xl lg:text-4xl font-bold tracking-tight text-navy-900">지금 응시를 신청하세요</h2>
+        <p class="mt-4 text-navy-500 leading-relaxed">
+          신청서를 제출하시면 영업일 기준 1일 이내에 검사 응시 링크를 이메일로 보내드립니다.
+        </p>
+        <ul class="mt-8 space-y-4">
+          <li class="flex gap-3">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-accent/10 text-accent grid place-items-center text-xs font-bold">1</span>
+            <div>
+              <div class="font-semibold text-navy-900">맞춤형 응시 링크</div>
+              <div class="text-sm text-navy-500">개인 식별이 보장된 1회용 검사 링크 제공</div>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-accent/10 text-accent grid place-items-center text-xs font-bold">2</span>
+            <div>
+              <div class="font-semibold text-navy-900">12페이지 분석 리포트</div>
+              <div class="text-sm text-navy-500">역량 점수·강점·개발 영역 종합 분석 PDF</div>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-accent/10 text-accent grid place-items-center text-xs font-bold">3</span>
+            <div>
+              <div class="font-semibold text-navy-900">직무 적합도 추천</div>
+              <div class="text-sm text-navy-500">14개 직군별 적합도 매칭 및 커리어 제안</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7 reveal">
+        <form id="apply-form" class="bg-white rounded-2xl border border-navy-100 shadow-lift p-6 lg:p-8" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-1">
+              <label for="f-name" class="block text-sm font-medium text-navy-700">이름 <span class="text-accent">*</span></label>
+              <input id="f-name" name="name" type="text" required autocomplete="name"
+                class="mt-1.5 w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition" />
+              <p class="form-error text-xs text-red-600 mt-1 hidden" data-error-for="name"></p>
+            </div>
+            <div class="sm:col-span-1">
+              <label for="f-email" class="block text-sm font-medium text-navy-700">이메일 <span class="text-accent">*</span></label>
+              <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com"
+                class="mt-1.5 w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition" />
+              <p class="form-error text-xs text-red-600 mt-1 hidden" data-error-for="email"></p>
+            </div>
+            <div>
+              <label for="f-company" class="block text-sm font-medium text-navy-700">회사 / 학교 <span class="text-navy-200">(선택)</span></label>
+              <input id="f-company" name="company" type="text" autocomplete="organization"
+                class="mt-1.5 w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition" />
+            </div>
+            <div>
+              <label for="f-role" class="block text-sm font-medium text-navy-700">희망 직무 <span class="text-navy-200">(선택)</span></label>
+              <select id="f-role" name="role"
+                class="mt-1.5 w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-accent focus:ring-4 focus:ring-accent/15 outline-none transition bg-white">
+                <option value="">선택하세요</option>
+                <option>전략·기획</option>
+                <option>마케팅·세일즈</option>
+                <option>개발·엔지니어링</option>
+                <option>데이터·분석</option>
+                <option>디자인</option>
+                <option>인사·HR</option>
+                <option>기타</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="mt-6 flex items-start gap-3 cursor-pointer">
+            <input id="f-consent" name="consent" type="checkbox" class="mt-1 w-4 h-4 rounded border-navy-300 text-accent focus:ring-accent" />
+            <span class="text-sm text-navy-500 leading-relaxed">
+              <span class="text-navy-900 font-medium">[필수]</span> 검사 안내·결과 발송 목적의 개인정보 수집·이용에 동의합니다. 보관 기간은 최대 12개월이며 언제든 철회 가능합니다.
+            </span>
+          </label>
+          <p class="form-error text-xs text-red-600 mt-1 hidden" data-error-for="consent"></p>
+
+          <button type="submit" id="f-submit"
+            class="mt-7 w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-navy-900 text-white font-semibold hover:bg-navy-700 transition shadow-lift disabled:opacity-60 disabled:cursor-not-allowed">
+            응시 신청하기
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <p class="mt-3 text-xs text-navy-500 text-center">신청 후 영업일 1일 이내 응시 링크가 발송됩니다.</p>
+        </form>
+
+        <div id="apply-success" class="hidden bg-white rounded-2xl border border-emerald-200 shadow-lift p-8 lg:p-10 text-center">
+          <div class="mx-auto w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 grid place-items-center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h3 class="mt-5 text-2xl font-bold text-navy-900">신청이 접수되었습니다</h3>
+          <p class="mt-3 text-navy-500">
+            <span id="success-email" class="font-medium text-navy-900"></span> 으로
+            영업일 기준 1일 이내에 응시 링크를 보내드립니다.
+          </p>
+          <button type="button" id="apply-reset" class="mt-6 text-sm text-accent font-medium hover:underline">
+            다른 이메일로 추가 신청
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-navy-100 bg-navy-50/40">
+    <div class="max-w-6xl mx-auto px-5 lg:px-8 py-10 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="flex items-center gap-2 font-semibold text-navy-900">
+          <span class="inline-block w-6 h-6 rounded bg-navy-900 text-white grid place-items-center text-[10px] font-bold">T</span>
+          TalentScope
+        </div>
+        <p class="mt-3 text-navy-500 leading-relaxed">
+          AI 기반 직무 역량 진단 플랫폼.<br />
+          행동 데이터로 사람의 잠재력을 측정합니다.
+        </p>
+      </div>
+      <div>
+        <div class="font-semibold text-navy-900">회사</div>
+        <ul class="mt-3 space-y-2 text-navy-500">
+          <li><a href="#" class="hover:text-navy-900">회사 소개</a></li>
+          <li><a href="#" class="hover:text-navy-900">채용</a></li>
+          <li><a href="#" class="hover:text-navy-900">문의하기</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-navy-900">정책</div>
+        <ul class="mt-3 space-y-2 text-navy-500">
+          <li><a href="#" class="hover:text-navy-900">이용약관</a></li>
+          <li><a href="#" class="hover:text-navy-900">개인정보처리방침</a></li>
+          <li><a href="#" class="hover:text-navy-900">데이터 보호</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-navy-100">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 py-5 text-xs text-navy-500 flex flex-col md:flex-row justify-between gap-2">
+        <div>© 2026 TalentScope. All rights reserved.</div>
+        <div>대표 holder@talentscope.example · 사업자등록번호 000-00-00000</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
