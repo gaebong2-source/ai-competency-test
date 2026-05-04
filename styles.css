@@ -1,5 +1,117 @@
 html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
 
+/* Intro overlay (first-paint priority) */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(120% 90% at 50% 30%, #1e293b 0%, #0f172a 60%, #0b1224 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.7, 0, 0.3, 1);
+  will-change: transform, opacity;
+}
+.intro-screen.is-leaving {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.intro-screen.is-hidden { display: none; }
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.intro-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  font-family: Pretendard, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: scale(0.85);
+  animation: introLogoIn 0.65s 0.05s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  box-shadow: 0 30px 60px -10px rgba(37, 99, 235, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.intro-wordmark {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: introTextIn 0.6s 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.intro-tagline {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: introTextIn 0.6s 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.intro-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.intro-progress > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 60%, #ffffff 100%);
+  animation: introBarFill 1.55s 0.15s cubic-bezier(0.4, 0.1, 0.2, 1) forwards;
+}
+.intro-skip {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  animation: introTextIn 0.5s 1s ease forwards;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.intro-skip:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes introLogoIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes introTextIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes introBarFill {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
 #nav {
   background: rgba(255, 255, 255, 0);
   border-bottom: 1px solid transparent;
@@ -42,4 +154,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-blob { filter: none; }
+  .intro-screen, .intro-screen * {
+    animation: none !important;
+    transition: opacity 0.2s linear !important;
+  }
+  .intro-screen .intro-logo,
+  .intro-screen .intro-wordmark,
+  .intro-screen .intro-tagline,
+  .intro-screen .intro-skip { opacity: 1; transform: none; }
+  .intro-screen .intro-progress > span { width: 100%; }
+  .intro-screen.is-leaving { transform: none; }
 }

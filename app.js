@@ -1,6 +1,33 @@
 (function () {
   'use strict';
 
+  // Intro overlay sequence
+  (function intro() {
+    const screen = document.getElementById('intro');
+    if (!screen) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    try { seen = sessionStorage.getItem('intro_seen') === '1'; } catch (_) {}
+    if (seen) {
+      screen.classList.add('is-hidden');
+      return;
+    }
+    let dismissed = false;
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      screen.classList.add('is-leaving');
+      try { sessionStorage.setItem('intro_seen', '1'); } catch (_) {}
+      setTimeout(() => screen.classList.add('is-hidden'), 800);
+    };
+    setTimeout(dismiss, reduced ? 600 : 1850);
+    const skipBtn = screen.querySelector('.intro-skip');
+    if (skipBtn) skipBtn.addEventListener('click', dismiss);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') dismiss();
+    }, { once: true });
+  })();
+
   const nav = document.getElementById('nav');
   const onScroll = () => {
     if (window.scrollY > 8) nav.classList.add('is-scrolled');
